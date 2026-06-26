@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sophos — AI website revamps, finished by humans</title>
+<meta name="description" content="Sophos revamps your website with AI speed and human strategy — SEO-safe by default. Paste your URL and see the difference." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- faint olive sprigs in the corners -->
+<svg class="page-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <g id="leaf"><path d="M0 0 Q 7 -10 0 -22 Q -7 -10 0 0 Z" fill="#B6C9A8"/><path d="M0 -2 L0 -20" stroke="#8BA47E" stroke-width="1"/></g>
+    <g id="sprig">
+      <path d="M0 0 Q -4 -30 2 -64" stroke="#8BA47E" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <use href="#leaf" transform="translate(0,-12) rotate(-38) scale(0.8)"/>
+      <use href="#leaf" transform="translate(0,-12) rotate(38) scale(0.8)"/>
+      <use href="#leaf" transform="translate(-1,-30) rotate(-42) scale(0.9)"/>
+      <use href="#leaf" transform="translate(0,-30) rotate(42) scale(0.9)"/>
+      <use href="#leaf" transform="translate(0,-48) rotate(-38) scale(0.75)"/>
+      <use href="#leaf" transform="translate(2,-48) rotate(40) scale(0.75)"/>
+      <use href="#leaf" transform="translate(2,-62) rotate(0) scale(0.7)"/>
+    </g>
+  </defs>
+  <g opacity="0.28">
+    <use href="#sprig" transform="translate(-10,360) rotate(-118)"/>
+    <use href="#sprig" transform="translate(40,90) rotate(150) scale(0.9)"/>
+    <use href="#sprig" transform="translate(150,-10) rotate(178) scale(0.8)"/>
+    <use href="#sprig" transform="translate(-20,640) rotate(-90) scale(0.85)"/>
+    <!-- mirror of the top-left sprig, on the right -->
+    <use href="#sprig" transform="translate(1160,90) scale(-0.9,0.9) rotate(150)"/>
+  </g>
+  <g opacity="0.24">
+    <use href="#sprig" transform="translate(1220,520) rotate(60)"/>
+    <use href="#sprig" transform="translate(1180,816) rotate(28) scale(0.95)"/>
+    <use href="#sprig" transform="translate(1240,240) rotate(75) scale(0.8)"/>
+    <use href="#sprig" transform="translate(1060,810) rotate(8) scale(0.8)"/>
+  </g>
+  <g opacity="0.16">
+    <use href="#leaf" transform="translate(220,140) rotate(20) scale(0.9)"/>
+    <use href="#leaf" transform="translate(980,120) rotate(-30) scale(0.85)"/>
+    <use href="#leaf" transform="translate(1120,420) rotate(40) scale(0.8)"/>
+    <use href="#leaf" transform="translate(120,720) rotate(60) scale(0.9)"/>
+    <use href="#leaf" transform="translate(1020,650) rotate(-15) scale(0.85)"/>
+    <use href="#leaf" transform="translate(60,470) rotate(110) scale(0.8)"/>
+  </g>
+</svg>
+
+<!-- NAV -->
+<header class="nav">
+  <a class="wordmark" data-view="home">SOPHOS</a>
+  <nav class="navlinks">
+    <a class="vlink" data-view="about">About
+      <svg viewBox="0 0 56 14"><path class="vstem" d="M4 4 Q 28 13 52 4"/><ellipse class="vleaf l1" cx="16" cy="9" rx="2.6" ry="4.5" transform="rotate(-30 16 9)"/><ellipse class="vleaf l2" cx="28" cy="11" rx="2.6" ry="4.5" transform="rotate(8 28 11)"/><ellipse class="vleaf l3" cx="40" cy="9" rx="2.4" ry="4.2" transform="rotate(34 40 9)"/></svg>
+    </a>
+    <a class="vlink" data-view="home">Demo
+      <svg viewBox="0 0 56 14"><path class="vstem" d="M4 4 Q 28 13 52 4"/><ellipse class="vleaf l1" cx="16" cy="9" rx="2.6" ry="4.5" transform="rotate(-30 16 9)"/><ellipse class="vleaf l2" cx="28" cy="11" rx="2.6" ry="4.5" transform="rotate(8 28 11)"/><ellipse class="vleaf l3" cx="40" cy="9" rx="2.4" ry="4.2" transform="rotate(34 40 9)"/></svg>
+    </a>
+    <a class="vlink" data-view="how">How it works
+      <svg viewBox="0 0 56 14"><path class="vstem" d="M4 4 Q 28 13 52 4"/><ellipse class="vleaf l1" cx="16" cy="9" rx="2.6" ry="4.5" transform="rotate(-30 16 9)"/><ellipse class="vleaf l2" cx="28" cy="11" rx="2.6" ry="4.5" transform="rotate(8 28 11)"/><ellipse class="vleaf l3" cx="40" cy="9" rx="2.4" ry="4.2" transform="rotate(34 40 9)"/></svg>
+    </a>
+    <a class="vlink" data-view="pricing">Pricing
+      <svg viewBox="0 0 56 14"><path class="vstem" d="M4 4 Q 28 13 52 4"/><ellipse class="vleaf l1" cx="16" cy="9" rx="2.6" ry="4.5" transform="rotate(-30 16 9)"/><ellipse class="vleaf l2" cx="28" cy="11" rx="2.6" ry="4.5" transform="rotate(8 28 11)"/><ellipse class="vleaf l3" cx="40" cy="9" rx="2.4" ry="4.2" transform="rotate(34 40 9)"/></svg>
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HOME VIEW: hero + demo tool -->
+  <div class="view" id="view-home">
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Your website, revamped in minutes.</h1>
+    <p class="hero-sub">AI speed, human strategy, SEO that actually works. Paste your URL below and see the difference.</p>
+  </section>
+
+  <!-- TOOL (revamp flow) -->
+  <section class="tool-wrap" id="demo">
+    <div class="tool" id="tool">
+      <div class="prog" id="prog"><span class="on"></span><span></span><span></span></div>
+
+      <!-- step 1 -->
+      <div class="step" id="s1">
+        <h2>Paste your website</h2>
+        <p class="muted">We'll analyze it, score your SEO, and draft a revamp.</p>
+        <input class="input full" id="urlInput" type="text" placeholder="yourcompany.com" />
+        <button class="btn full" id="go1">Continue</button>
+      </div>
+
+      <!-- step 2 -->
+      <div class="step" id="s2" hidden>
+        <h2>Tell us about your business</h2>
+        <p class="muted">This is what makes your revamp sound like you — and what your consultant reviews first.</p>
+        <label class="label">What do you do? (one sentence)</label>
+        <input class="input full" id="bizWhat" placeholder="e.g. We roast small-batch coffee for local cafés" />
+        <label class="label">What makes you different?</label>
+        <input class="input full" id="bizDiff" placeholder="e.g. Same-day roasting, delivered by bike" />
+        <label class="label">One proof point (a real result or detail)</label>
+        <input class="input full" id="bizProof" placeholder="e.g. Trusted by 40 cafés across Philadelphia" />
+        <div class="row">
+          <button class="btn flex" id="analyze">Analyze and revamp</button>
+          <button class="link" id="skip">Skip</button>
+        </div>
+      </div>
+
+      <!-- step 3: analysis -->
+      <div class="step center" id="s3" hidden>
+        <svg class="branch-svg" width="64" height="76" viewBox="0 0 96 112" fill="none">
+          <path class="stem" d="M48 106 C 42 82 54 72 48 54 C 42 38 54 28 48 8" stroke="#3F7D6E" stroke-width="2.6" stroke-linecap="round"/>
+          <g fill="#8BA47E">
+            <path class="lf" style="animation-delay:0.9s"  d="M46 88 C 31 86 25 78 23 69 C 33 69 43 75 46 88 Z"/>
+            <path class="lf" style="animation-delay:1.45s" d="M50 74 C 65 72 71 64 73 55 C 63 55 53 61 50 74 Z"/>
+            <path class="lf" style="animation-delay:2.0s"  d="M46 58 C 31 56 25 48 24 40 C 34 40 43 46 46 58 Z"/>
+            <path class="lf" style="animation-delay:2.55s" d="M50 42 C 65 40 70 32 72 24 C 62 24 53 30 50 42 Z"/>
+            <path class="lf" style="animation-delay:3.1s"  d="M48 26 C 38 24 33 17 32 10 C 41 10 47 16 48 26 Z"/>
+          </g>
+        </svg>
+        <p class="analyzing">Analyzing <span id="urlEcho"></span><span class="d1">.</span><span class="d2">.</span><span class="d3">.</span></p>
+        <p class="muted small" id="subStep">Reading your site</p>
+      </div>
+
+      <!-- step 4: style + recommendation -->
+      <div class="step" id="s4" hidden>
+        <h2 class="rec">We recommend <span id="recName">Modern</span></h2>
+        <p class="muted">Based on your site. Pick another if you like.</p>
+        <div class="opts">
+          <div class="opt" data-style="Modern"><span class="ico" data-i="grid"></span><div><p class="opt-t">Modern</p><p class="muted small">Clean, conversion-focused — SaaS &amp; tech</p></div><span class="check">✓</span></div>
+          <div class="opt" data-style="Bold"><span class="ico" data-i="flame"></span><div><p class="opt-t">Bold</p><p class="muted small">High-impact headlines — retail &amp; food</p></div><span class="check">✓</span></div>
+          <div class="opt" data-style="Minimal"><span class="ico" data-i="min"></span><div><p class="opt-t">Minimal</p><p class="muted small">Elegant, typography-led — law &amp; finance</p></div><span class="check">✓</span></div>
+        </div>
+        <button class="btn full" id="generate">Generate revamp</button>
+      </div>
+
+      <!-- step 5: before/after + SEO -->
+      <div class="step" id="s5" hidden>
+        <div class="ba-head"><h2>Before / after</h2><span class="muted small" id="styleBadge"></span></div>
+        <div class="ba-grid">
+          <div>
+            <p class="muted tiny">Before</p>
+            <div class="ba-card before">
+              <div class="bar w70 h7 g1"></div><div class="bar w90 h3 g2"></div><div class="bar w85 h3 g2"></div><div class="bar w55 h3 g2"></div>
+            </div>
+            <div class="seo-row"><span class="muted tiny">SEO score</span><span class="seo-score before-score" id="beforeScore">—</span></div>
+          </div>
+          <div>
+            <p class="muted tiny">After</p>
+            <div class="ba-card after" id="afterPanel">
+              <div class="after-nav"><div class="dot"></div><div class="bar wlogo h4 wht7"></div><div class="pill"></div></div>
+              <div class="bar w85 h11 wht"></div><div class="bar w95 h3 wht6"></div><div class="bar w78 h3 wht6"></div><div class="cta"></div>
+            </div>
+            <div class="seo-row"><span class="muted tiny">SEO score</span><span class="seo-score after-score" id="afterScore">—</span></div>
+          </div>
+        </div>
+
+        <!-- SEO explanations -->
+        <div class="seo-explain">
+          <details class="exp" id="expBefore">
+            <summary>Why your current score is <span id="bScoreInline">—</span> <span class="chev">›</span></summary>
+            <p class="exp-lead">We scanned your site and found these issues holding you back:</p>
+            <ul class="issue-list" id="beforeIssues"></ul>
+          </details>
+          <details class="exp" id="expAfter">
+            <summary>What we changed <span id="gainInline"></span> <span class="chev">›</span></summary>
+            <p class="exp-lead">Your revamp fixes each issue — here's the impact:</p>
+            <ul class="fix-list" id="afterFixes"></ul>
+          </details>
+        </div>
+
+        <!-- SEO checklist -->
+        <div class="seo-checks" id="seoChecks">
+          <p class="seo-title">SEO-safe by default</p>
+          <ul id="seoList"></ul>
+        </div>
+
+        <div class="row">
+          <button class="btn flex" id="book">Book a review with our team &rarr;</button>
+          <button class="link" id="restart">Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /view-home -->
+
+  <!-- ABOUT / DIFFERENTIATION -->
+  <section class="band view" id="about" hidden>
+    <p class="eyebrow">ABOUT</p>
+    <h2 class="band-title">Other tools hand you 80%. We finish the rest.</h2>
+    <p class="band-lead">Most AI website tools generate a slick preview, charge you to download the code, and leave you to figure out the hard 20% — the strategy, the polish, and the SEO that decides whether anyone ever finds you. Sophos is built the other way around.</p>
+
+    <div class="diffs">
+      <div class="diff">
+        <span class="ico-lg" data-i="user"></span>
+        <h3>AI speed, human judgment</h3>
+        <p>Our agents draft your site in minutes. Then a real person — not a chatbot — reviews and finishes it. That last 20% is the whole point.</p>
+      </div>
+      <div class="diff">
+        <span class="ico-lg" data-i="search"></span>
+        <h3>SEO-safe, guaranteed</h3>
+        <p>Unique titles and meta, clean heading structure, preserved URLs, schema markup. We show your score before and after — and we don't ship anything that tanks your rankings.</p>
+      </div>
+      <div class="diff">
+        <span class="ico-lg" data-i="leaf"></span>
+        <h3>Sounds like you, not a template</h3>
+        <p>We capture your real differentiator and proof points up front, so your copy reads like your business — never cookie-cutter filler.</p>
+      </div>
+      <div class="diff">
+        <span class="ico-lg" data-i="lock"></span>
+        <h3>You own everything</h3>
+        <p>Clean code export, no walled garden, transparent outcome-based pricing. No confusing credits, no lock-in.</p>
+      </div>
+    </div>
+
+    <p class="band-foot">The short version: <strong>AI does the speed, a human does the strategy.</strong> That's the part competitors structurally can't copy without becoming an agency.</p>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="band alt view" id="how" hidden>
+    <p class="eyebrow">HOW IT WORKS</p>
+    <h2 class="band-title">Three calm steps</h2>
+    <div class="steps3">
+      <div class="s3"><span class="num">01</span><h3>Paste</h3><p>Drop your URL. We scrape your content and score your current SEO.</p></div>
+      <div class="s3"><span class="num">02</span><h3>Choose</h3><p>Pick a style. We draft a redesign tuned to your business.</p></div>
+      <div class="s3"><span class="num">03</span><h3>Ship</h3><p>Our team finishes it, SEO-safe, and you launch — or we launch for you.</p></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="band view" id="pricing" hidden>
+    <p class="eyebrow">PRICING</p>
+    <h2 class="band-title">Outcomes, not credits</h2>
+    <p class="band-lead center-text">Simple, finished deliverables — with a human in the loop. No metered credits, no surprise bills.</p>
+    <div class="tiers">
+      <div class="tier">
+        <p class="tier-name">Revamp</p>
+        <p class="tier-price">one-time</p>
+        <p class="muted small">A finished, SEO-safe website redesign with one human review round.</p>
+        <ul class="tier-list"><li>Full AI redesign</li><li>Human review &amp; polish</li><li>SEO-safe guarantee</li><li>Clean code export</li></ul>
+      </div>
+      <div class="tier featured">
+        <span class="badge">Most popular</span>
+        <p class="tier-name">Revamp + Grow</p>
+        <p class="tier-price">monthly</p>
+        <p class="muted small">Everything in Revamp, plus ongoing SEO and content so you keep climbing.</p>
+        <ul class="tier-list"><li>Monthly SEO monitoring</li><li>Content &amp; social agents</li><li>Quarterly strategy call</li><li>Priority support</li></ul>
+      </div>
+      <div class="tier">
+        <p class="tier-name">Consulting</p>
+        <p class="tier-price">per session</p>
+        <p class="muted small">30–60 min with our VP Engineering and President for scoping and strategy.</p>
+        <ul class="tier-list"><li>Project consulting</li><li>Roadmap &amp; scoping</li><li>Technical guidance</li></ul>
+      </div>
+    </div>
+    <p class="band-foot center-text">Pilot pricing for our first partners — <a class="inline-link" data-view="home">start with a free revamp preview</a>.</p>
+  </section>
+
+  <footer class="footer">
+    <!-- calm sage creek, with fish & an occasional leaping dolphin -->
+    <div class="creek" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <!-- fish gliding beneath the surface -->
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="-50 64" to="1490 64" dur="36s" repeatCount="indefinite"/>
+          <g class="fish"><ellipse cx="0" cy="0" rx="7" ry="3"/><path d="M-7 0 l -8 -4.5 l 0 9 z"/></g>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="1490 72" to="-50 72" dur="48s" begin="-22s" repeatCount="indefinite"/>
+          <g class="fish" transform="scale(-1,1)"><ellipse cx="0" cy="0" rx="6" ry="2.6"/><path d="M-6 0 l -7 -4 l 0 8 z"/></g>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="-50 80" to="1490 80" dur="58s" begin="-40s" repeatCount="indefinite"/>
+          <g class="fish fish-faint"><ellipse cx="0" cy="0" rx="5" ry="2.2"/><path d="M-5 0 l -6 -3.5 l 0 7 z"/></g>
+        </g>
+
+        <!-- waves -->
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="0 0" to="-360 0" dur="24s" repeatCount="indefinite"/>
+          <path class="creek-wave w-back" d="M-360 56 q 90 -14 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0"/>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="0 0" to="-360 0" dur="18s" repeatCount="indefinite"/>
+          <path class="creek-wave w-mid" d="M-360 48 q 90 -18 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0"/>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="0 0" to="-360 0" dur="14s" repeatCount="indefinite"/>
+          <path class="creek-wave w-front" d="M-360 42 q 90 -22 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0"/>
+        </g>
+
+        <!-- occasional leaping fish (pauses off-screen, then arcs over the water) -->
+        <g class="leaper">
+          <g>
+            <ellipse cx="0" cy="0" rx="10" ry="4.5"/>
+            <path d="M-10 0 l -10 -6 l 0 12 z"/>
+            <circle cx="6" cy="-1.2" r="1" fill="#F6F4EE"/>
+          </g>
+          <animateMotion dur="30s" repeatCount="indefinite" rotate="auto" calcMode="linear"
+            keyPoints="0;0;1;1" keyTimes="0;0.6;0.82;1"
+            path="M-70 98 Q 720 -22 1530 98 L 1530 98"/>
+        </g>
+
+        <!-- a couple of drifting leaves on the surface -->
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="1520 0" to="-120 0" dur="30s" repeatCount="indefinite"/>
+          <ellipse class="creek-leaf" cx="0" cy="38" rx="6" ry="2.6" transform="rotate(-12)"/>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="1520 0" to="-120 0" dur="38s" begin="-14s" repeatCount="indefinite"/>
+          <ellipse class="creek-leaf" cx="0" cy="52" rx="5" ry="2.2" transform="rotate(8)"/>
+        </g>
+      </svg>
+    </div>
+
+    <span class="wordmark sm">SOPHOS</span>
+    <p class="muted small">AI website revamps, finished by humans. &copy; 2026 Sophos.</p>
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
