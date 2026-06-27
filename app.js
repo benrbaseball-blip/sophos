@@ -10,15 +10,52 @@ const ICONS = {
 };
 document.querySelectorAll('[data-i]').forEach(el => { el.innerHTML = ICONS[el.dataset.i] || ''; });
 
+// ---- day / night theme ----
+(function(){
+  const root = document.documentElement;
+  function apply(t){
+    if (t === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+  }
+  let saved;
+  try { saved = localStorage.getItem('oleva-theme'); } catch(e){}
+  apply(saved || 'light');
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem('oleva-theme', next); } catch(e){}
+  });
+})();
+
 // ---- view switching (nav tabs) ----
 function showView(name){
-  document.querySelectorAll('.view').forEach(v => {
-    v.hidden = (v.id !== 'view-' + name && v.id !== name);
-  });
-  // creek lives on the homepage only
-  var creek = document.querySelector('.creek');
-  if (creek) creek.style.display = (name === 'home') ? '' : 'none';
-  window.scrollTo({top:0, behavior:'smooth'});
+  const views = [...document.querySelectorAll('.view')];
+  const target = views.find(v => v.id === 'view-' + name || v.id === name);
+  const current = views.find(v => !v.hidden);
+  if (!target || current === target) return;
+
+  const finish = () => {
+    views.forEach(v => { v.hidden = (v !== target); });
+    const creek = document.querySelector('.creek');
+    if (creek) creek.style.display = (name === 'home') ? '' : 'none';
+    window.scrollTo(0, 0); // jump while invisible, no jarring scroll animation
+    target.style.opacity = '0';
+    target.style.transform = 'translateY(10px)';
+    // small timeout lets the start state paint, then transitions to the end state
+    setTimeout(() => {
+      target.style.opacity = '1';
+      target.style.transform = 'translateY(0)';
+    }, 20);
+  };
+
+  if (current){
+    current.style.opacity = '0';
+    current.style.transform = 'translateY(-8px)';
+    setTimeout(finish, 300);
+  } else {
+    finish();
+  }
 }
 document.querySelectorAll('[data-view]').forEach(a => {
   a.style.cursor = 'pointer';
@@ -32,14 +69,21 @@ function show(id){ steps.forEach(s => $(s).hidden = (s !== id)); }
 function setProg(a){ const p = $('prog').children; for(let i=0;i<3;i++) p[i].className = a[i] ? 'on' : ''; }
 function fadeTo(id, prog){
   const cur = steps.find(s => !$(s).hidden);
-  if (cur) $(cur).style.opacity = '0';
+  if (cur){ $(cur).style.opacity = '0'; $(cur).style.transform = 'translateY(-6px)'; }
   setTimeout(() => {
     show(id);
-    const t = $(id); t.style.opacity = '0';
+    const t = $(id);
+    t.style.opacity = '0'; t.style.transform = 'translateY(8px)';
     if (prog) setProg(prog);
-    requestAnimationFrame(() => { t.style.opacity = '1'; });
-  }, 280);
+    requestAnimationFrame(() => { t.style.opacity = '1'; t.style.transform = 'translateY(0)'; });
+  }, 260);
 }
+
+// ---- back buttons ----
+const backProg = { s1:[1,0,0], s2:[1,1,0], s4:[1,1,1] };
+document.querySelectorAll('.back').forEach(b => {
+  b.addEventListener('click', () => fadeTo(b.dataset.back, backProg[b.dataset.back]));
+});
 function normalizeUrl(v){
   v = (v||'').trim();
   if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v.replace(/^\/+/,'');

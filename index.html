@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sophos — AI website revamps, finished by humans</title>
-<meta name="description" content="Sophos revamps your website with AI speed and human strategy — SEO-safe by default. Paste your URL and see the difference." />
+<title>Oleva — AI website revamps, finished by humans</title>
+<meta name="description" content="Oleva revamps your website with AI speed and human strategy — SEO-safe by default. Paste your URL and see the difference." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -53,12 +53,17 @@
 
 <!-- NAV -->
 <header class="nav">
-  <a class="wordmark" data-view="home">SOPHOS</a>
+  <div class="nav-left">
+    <a class="wordmark" data-view="home">OLEVA</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle day and night mode">
+      <span class="tt-thumb">
+        <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="tt-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M17 13a6 6 0 0 1-7-9 7 7 0 1 0 9 9 6 6 0 0 1-2 0z"/></svg>
+      </span>
+    </button>
+  </div>
   <nav class="navlinks">
     <a class="vlink" data-view="about">About
-      <svg viewBox="0 0 56 14"><path class="vstem" d="M4 4 Q 28 13 52 4"/><ellipse class="vleaf l1" cx="16" cy="9" rx="2.6" ry="4.5" transform="rotate(-30 16 9)"/><ellipse class="vleaf l2" cx="28" cy="11" rx="2.6" ry="4.5" transform="rotate(8 28 11)"/><ellipse class="vleaf l3" cx="40" cy="9" rx="2.4" ry="4.2" transform="rotate(34 40 9)"/></svg>
-    </a>
-    <a class="vlink" data-view="home">Demo
       <svg viewBox="0 0 56 14"><path class="vstem" d="M4 4 Q 28 13 52 4"/><ellipse class="vleaf l1" cx="16" cy="9" rx="2.6" ry="4.5" transform="rotate(-30 16 9)"/><ellipse class="vleaf l2" cx="28" cy="11" rx="2.6" ry="4.5" transform="rotate(8 28 11)"/><ellipse class="vleaf l3" cx="40" cy="9" rx="2.4" ry="4.2" transform="rotate(34 40 9)"/></svg>
     </a>
     <a class="vlink" data-view="how">How it works
@@ -95,6 +100,7 @@
 
       <!-- step 2 -->
       <div class="step" id="s2" hidden>
+        <button class="back" data-back="s1">&larr; Back</button>
         <h2>Tell us about your business</h2>
         <p class="muted">This is what makes your revamp sound like you — and what your consultant reviews first.</p>
         <label class="label">What do you do? (one sentence)</label>
@@ -127,6 +133,7 @@
 
       <!-- step 4: style + recommendation -->
       <div class="step" id="s4" hidden>
+        <button class="back" data-back="s2">&larr; Back</button>
         <h2 class="rec">We recommend <span id="recName">Modern</span></h2>
         <p class="muted">Based on your site. Pick another if you like.</p>
         <div class="opts">
@@ -139,6 +146,7 @@
 
       <!-- step 5: before/after + SEO -->
       <div class="step" id="s5" hidden>
+        <button class="back" data-back="s4">&larr; Back</button>
         <div class="ba-head"><h2>Before / after</h2><span class="muted small" id="styleBadge"></span></div>
         <div class="ba-grid">
           <div>
@@ -191,7 +199,7 @@
   <section class="band view" id="about" hidden>
     <p class="eyebrow">ABOUT</p>
     <h2 class="band-title">Other tools hand you 80%. We finish the rest.</h2>
-    <p class="band-lead">Most AI website tools generate a slick preview, charge you to download the code, and leave you to figure out the hard 20% — the strategy, the polish, and the SEO that decides whether anyone ever finds you. Sophos is built the other way around.</p>
+    <p class="band-lead">Most AI website tools generate a slick preview, charge you to download the code, and leave you to figure out the hard 20% — the strategy, the polish, and the SEO that decides whether anyone ever finds you. Oleva is built the other way around.</p>
 
     <div class="diffs">
       <div class="diff">
@@ -233,49 +241,202 @@
   <!-- PRICING -->
   <section class="band view" id="pricing" hidden>
     <p class="eyebrow">PRICING</p>
-    <h2 class="band-title">Outcomes, not credits</h2>
-    <p class="band-lead center-text">Simple, finished deliverables — with a human in the loop. No metered credits, no surprise bills.</p>
-    <div class="tiers">
-      <div class="tier">
-        <p class="tier-name">Revamp</p>
-        <p class="tier-price">one-time</p>
-        <p class="muted small">A finished, SEO-safe website redesign with one human review round.</p>
-        <ul class="tier-list"><li>Full AI redesign</li><li>Human review &amp; polish</li><li>SEO-safe guarantee</li><li>Clean code export</li></ul>
+    <h2 class="band-title">Transparent, outcome-based pricing</h2>
+    <p class="band-lead center-text">Fixed deliverables with human oversight. No metered credits or usage-based billing.</p>
+
+    <!-- Featured one-time product -->
+    <div class="revamp-feature">
+      <div class="rf-left">
+        <p class="tier-name">Website Revamp</p>
+        <p class="muted small">A complete, SEO-safe redesign of your existing site, delivered with a human review round.</p>
+        <ul class="tier-list inline-list">
+          <li>Full AI-generated redesign</li>
+          <li>Human review and refinement</li>
+          <li>SEO-safe implementation</li>
+          <li>Source-code ownership</li>
+        </ul>
       </div>
-      <div class="tier featured">
-        <span class="badge">Most popular</span>
-        <p class="tier-name">Revamp + Grow</p>
-        <p class="tier-price">monthly</p>
-        <p class="muted small">Everything in Revamp, plus ongoing SEO and content so you keep climbing.</p>
-        <ul class="tier-list"><li>Monthly SEO monitoring</li><li>Content &amp; social agents</li><li>Quarterly strategy call</li><li>Priority support</li></ul>
-      </div>
-      <div class="tier">
-        <p class="tier-name">Consulting</p>
-        <p class="tier-price">per session</p>
-        <p class="muted small">30–60 min with our VP Engineering and President for scoping and strategy.</p>
-        <ul class="tier-list"><li>Project consulting</li><li>Roadmap &amp; scoping</li><li>Technical guidance</li></ul>
+      <div class="rf-right">
+        <p class="rf-price">$1,950</p>
+        <p class="muted small">one-time</p>
+        <button class="btn" data-view="home">Request a free preview</button>
       </div>
     </div>
-    <p class="band-foot center-text">Pilot pricing for our first partners — <a class="inline-link" data-view="home">start with a free revamp preview</a>.</p>
+
+    <p class="tiers-label">SEO subscription</p>
+    <div class="tiers">
+      <div class="tier">
+        <p class="tier-name">Maintain</p>
+        <p class="tier-price">$490 / month</p>
+        <p class="muted small">Ongoing monitoring and upkeep for an established site.</p>
+        <ul class="tier-list">
+          <li>Monthly performance &amp; SEO report</li>
+          <li>Technical health monitoring</li>
+          <li>Keyword rank tracking</li>
+          <li>Local SEO essentials</li>
+        </ul>
+      </div>
+      <div class="tier featured">
+        <span class="badge">Recommended</span>
+        <p class="tier-name">Grow</p>
+        <p class="tier-price">$950 / month</p>
+        <p class="muted small">Active optimization and content for businesses pursuing growth.</p>
+        <ul class="tier-list">
+          <li>Everything in Maintain</li>
+          <li>On-page optimization</li>
+          <li>Full local SEO program</li>
+          <li>Two SEO content pages / month</li>
+          <li>Quarterly strategy review</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <p class="tier-name">Scale</p>
+        <p class="tier-price">$2,250 / month</p>
+        <p class="muted small">A comprehensive program with dedicated support.</p>
+        <ul class="tier-list">
+          <li>Everything in Grow</li>
+          <li>Conversion-rate optimization</li>
+          <li>Four SEO content pages / month</li>
+          <li>Monthly strategy review</li>
+          <li>Dedicated strategist</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="undercut-line"><a class="undercut-link" data-view="compare">Approximately 30% below comparable market rates &rarr;</a></p>
+
+    <div class="consult-strip">
+      <div>
+        <p class="tier-name sm">Strategy Session</p>
+        <p class="muted small">A 30–60 minute consultation with our VP of Engineering and President covering scoping, technical direction, and roadmap.</p>
+      </div>
+      <p class="rf-price sm">$275</p>
+    </div>
+
+    <p class="band-foot center-text">Introductory pricing is available for our initial partners.</p>
   </section>
+
+  <!-- HOW WE COMPARE -->
+  <section class="band view" id="compare" hidden>
+    <p class="eyebrow">HOW WE COMPARE</p>
+    <h2 class="band-title">Benchmarked against market rates</h2>
+    <p class="band-lead center-text">Each Oleva price is set roughly 30% below the prevailing market rate for an equivalent service.</p>
+    <table class="compare-table">
+      <thead><tr><th>Service</th><th>Market average</th><th>Oleva</th><th>Difference</th></tr></thead>
+      <tbody>
+        <tr><td>Website redesign (one-time)</td><td>~$2,800</td><td>$1,950</td><td class="diff-cell">~30% lower</td></tr>
+        <tr><td>Local SEO (monthly)</td><td>~$700</td><td>$490</td><td class="diff-cell">~30% lower</td></tr>
+        <tr><td>Small-business SEO (monthly)</td><td>~$1,400</td><td>$950</td><td class="diff-cell">~32% lower</td></tr>
+        <tr><td>Comprehensive SEO (monthly)</td><td>~$3,200</td><td>$2,250</td><td class="diff-cell">~30% lower</td></tr>
+        <tr><td>Strategy consultation</td><td>~$400</td><td>$275</td><td class="diff-cell">~31% lower</td></tr>
+      </tbody>
+    </table>
+    <p class="muted small center-text" style="margin-top:1rem;">Market figures based on published 2026 industry pricing data (Clutch, Backlinko, WebFX). Lower overhead from AI-assisted delivery is passed through as lower rates.</p>
+    <p class="band-foot center-text"><a class="inline-link" data-view="pricing">&larr; Back to pricing</a></p>
+  </section>
+
+  </main>
 
   <footer class="footer">
     <!-- calm sage creek, with fish & an occasional leaping dolphin -->
     <div class="creek" aria-hidden="true">
       <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-        <!-- fish gliding beneath the surface -->
+        <defs>
+          <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8BA47E" stop-opacity="0.03"/>
+            <stop offset="22%" stop-color="#8BA47E" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#8BA47E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- swaying kelp anchored at the bottom edges -->
+        <g class="kelp" transform="translate(70 94)">
+          <g class="blade"><path d="M0 0 C -4 -20 5 -38 0 -58"/><animateTransform attributeName="transform" type="rotate" values="-3.5;3.5;-3.5" dur="7s" repeatCount="indefinite"/></g>
+          <g class="blade"><path d="M10 0 C 6 -16 14 -30 9 -46"/><animateTransform attributeName="transform" type="rotate" values="3;-3;3" dur="8.5s" repeatCount="indefinite"/></g>
+          <g class="blade"><path d="M-9 0 C -13 -14 -6 -26 -11 -40"/><animateTransform attributeName="transform" type="rotate" values="-2.5;3;-2.5" dur="6.2s" repeatCount="indefinite"/></g>
+        </g>
+        <g class="kelp" transform="translate(1366 94)">
+          <g class="blade"><path d="M0 0 C 4 -22 -5 -40 0 -60"/><animateTransform attributeName="transform" type="rotate" values="3.5;-3.5;3.5" dur="7.6s" repeatCount="indefinite"/></g>
+          <g class="blade"><path d="M-10 0 C -6 -16 -14 -30 -9 -48"/><animateTransform attributeName="transform" type="rotate" values="-3;3;-3" dur="9s" repeatCount="indefinite"/></g>
+          <g class="blade"><path d="M9 0 C 13 -14 6 -26 11 -42"/><animateTransform attributeName="transform" type="rotate" values="2.5;-3;2.5" dur="6.6s" repeatCount="indefinite"/></g>
+        </g>
+
+        <!-- fish gliding beneath the surface (gentle bob + flicking tail) -->
         <g>
           <animateTransform attributeName="transform" type="translate" from="-50 64" to="1490 64" dur="36s" repeatCount="indefinite"/>
-          <g class="fish"><ellipse cx="0" cy="0" rx="7" ry="3"/><path d="M-7 0 l -8 -4.5 l 0 9 z"/></g>
+          <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -3;0 0;0 3;0 0" dur="3.6s" repeatCount="indefinite"/>
+          <g class="fish"><ellipse cx="0" cy="0" rx="7" ry="3"/><path d="M-7 0 l -8 -4.5 l 0 9 z"><animateTransform attributeName="transform" type="rotate" values="-14 -7 0;14 -7 0;-14 -7 0" dur="0.8s" repeatCount="indefinite"/></path></g>
         </g>
         <g>
           <animateTransform attributeName="transform" type="translate" from="1490 72" to="-50 72" dur="48s" begin="-22s" repeatCount="indefinite"/>
-          <g class="fish" transform="scale(-1,1)"><ellipse cx="0" cy="0" rx="6" ry="2.6"/><path d="M-6 0 l -7 -4 l 0 8 z"/></g>
+          <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 3;0 0;0 -3;0 0" dur="4.2s" repeatCount="indefinite"/>
+          <g class="fish" transform="scale(-1,1)"><ellipse cx="0" cy="0" rx="6" ry="2.6"/><path d="M-6 0 l -7 -4 l 0 8 z"><animateTransform attributeName="transform" type="rotate" values="-14 -6 0;14 -6 0;-14 -6 0" dur="0.85s" repeatCount="indefinite"/></path></g>
         </g>
         <g>
           <animateTransform attributeName="transform" type="translate" from="-50 80" to="1490 80" dur="58s" begin="-40s" repeatCount="indefinite"/>
-          <g class="fish fish-faint"><ellipse cx="0" cy="0" rx="5" ry="2.2"/><path d="M-5 0 l -6 -3.5 l 0 7 z"/></g>
+          <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -2.5;0 0;0 2.5;0 0" dur="4.8s" repeatCount="indefinite"/>
+          <g class="fish fish-faint"><ellipse cx="0" cy="0" rx="5" ry="2.2"/><path d="M-5 0 l -6 -3.5 l 0 7 z"><animateTransform attributeName="transform" type="rotate" values="-13 -5 0;13 -5 0;-13 -5 0" dur="0.9s" repeatCount="indefinite"/></path></g>
         </g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="1490 60" to="-50 60" dur="42s" begin="-30s" repeatCount="indefinite"/>
+          <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -3;0 0;0 3;0 0" dur="3.9s" repeatCount="indefinite"/>
+          <g class="fish" transform="scale(-1,1)"><ellipse cx="0" cy="0" rx="6.5" ry="2.8"/><path d="M-6.5 0 l -7.5 -4 l 0 8 z"><animateTransform attributeName="transform" type="rotate" values="-14 -6.5 0;14 -6.5 0;-14 -6.5 0" dur="0.82s" repeatCount="indefinite"/></path></g>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="-50 76" to="1490 76" dur="52s" begin="-10s" repeatCount="indefinite"/>
+          <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 2.5;0 0;0 -2.5;0 0" dur="4.4s" repeatCount="indefinite"/>
+          <g class="fish fish-faint"><ellipse cx="0" cy="0" rx="5.5" ry="2.4"/><path d="M-5.5 0 l -6.5 -3.8 l 0 7.6 z"><animateTransform attributeName="transform" type="rotate" values="-13 -5.5 0;13 -5.5 0;-13 -5.5 0" dur="0.88s" repeatCount="indefinite"/></path></g>
+        </g>
+        <!-- a shark cruising, bobbing so its fin breaches the surface -->
+        <g>
+          <animateTransform attributeName="transform" type="translate" from="-160 82" to="1600 82" dur="70s" begin="-25s" repeatCount="indefinite"/>
+          <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -32; 0 0" keyTimes="0;0.5;1" dur="13s" repeatCount="indefinite"/>
+          <g class="shark" transform="scale(1.5)">
+            <path d="M40 0 C 32 -4 22 -4 14 -4 L 8 -13 L 2 -4 C -8 -4 -16 -3 -22 -4 L -26 -11 L -20 0 L -26 11 L -22 4 C -16 3 -8 3 0 3 C 4 7 7 8 11 6 L 8 3 C 20 3 31 4 40 0 Z"/>
+          </g>
+        </g>
+
+        <!-- a sea turtle drifting across, occasionally -->
+        <g class="turtle">
+          <g transform="scale(1.1)">
+            <ellipse cx="8" cy="-7" rx="7" ry="3" transform="rotate(-35 8 -7)"/>
+            <ellipse cx="8" cy="7" rx="7" ry="3" transform="rotate(35 8 7)"/>
+            <ellipse cx="-11" cy="-6" rx="6" ry="2.6" transform="rotate(-28 -11 -6)"/>
+            <ellipse cx="-11" cy="6" rx="6" ry="2.6" transform="rotate(28 -11 6)"/>
+            <ellipse cx="0" cy="0" rx="15" ry="9.5"/>
+            <ellipse cx="18" cy="-1" rx="4.5" ry="3.4"/>
+          </g>
+          <animateMotion dur="64s" repeatCount="indefinite" rotate="auto" calcMode="linear"
+            keyPoints="0;0;1;1" keyTimes="0;0.42;0.82;1"
+            path="M-90 78 Q 720 70 1560 78 L 1560 78"/>
+        </g>
+
+        <!-- NIGHT ONLY: bioluminescent jellyfish (hovers + pulses) -->
+        <g class="night-only jelly">
+          <g class="jelly-pulse">
+            <path class="bell" d="M-11 0 Q 0 -16 11 0 Q 6 5 0 4 Q -6 5 -11 0 Z"/>
+            <path class="tent" d="M-7 3 q -1 7 1 14"/>
+            <path class="tent" d="M-3 4 q 1 8 -1 15"/>
+            <path class="tent" d="M2 4 q -1 8 1 15"/>
+            <path class="tent" d="M7 3 q 1 7 -1 14"/>
+            <animateTransform attributeName="transform" type="scale" values="1 1;1.08 0.9;1 1" dur="3.4s" repeatCount="indefinite"/>
+          </g>
+          <animateTransform attributeName="transform" type="translate" values="300 66;320 48;300 66" dur="11s" repeatCount="indefinite"/>
+        </g>
+
+        <!-- NIGHT ONLY: anglerfish cruising deep with a glowing lure -->
+        <g class="night-only angler">
+          <g>
+            <ellipse class="abody" cx="0" cy="0" rx="12" ry="9"/>
+            <path class="abody" d="M-11 0 l -10 -6 l 0 12 z"/>
+            <path class="alure-stalk" d="M9 -7 q 7 -7 2 -15"/>
+            <circle class="alure" cx="10" cy="-22" r="2.6"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.6s" repeatCount="indefinite"/></circle>
+          </g>
+          <animateTransform attributeName="transform" type="translate" from="-90 82" to="1570 82" dur="58s" begin="-15s" repeatCount="indefinite"/>
+        </g>
+
+        <!-- translucent water body: tints submerged creatures, top edge = surface -->
+        <path class="water-fill" fill="url(#waterGrad)" d="M-20 50 Q 360 44 720 50 T 1460 50 L 1460 96 L -20 96 Z"/>
 
         <!-- waves -->
         <g>
@@ -289,6 +450,39 @@
         <g>
           <animateTransform attributeName="transform" type="translate" from="0 0" to="-360 0" dur="14s" repeatCount="indefinite"/>
           <path class="creek-wave w-front" d="M-360 42 q 90 -22 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0"/>
+        </g>
+
+        <!-- a few slow rising bubbles -->
+        <g>
+          <circle class="bubble" cx="300" cy="0" r="1.8"><animateTransform attributeName="transform" type="translate" from="0 90" to="0 50" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.5;0" dur="7s" repeatCount="indefinite"/></circle>
+        </g>
+        <g>
+          <circle class="bubble" cx="820" cy="0" r="1.4"><animateTransform attributeName="transform" type="translate" from="0 88" to="0 52" dur="9s" begin="-3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.45;0" dur="9s" begin="-3s" repeatCount="indefinite"/></circle>
+        </g>
+        <g>
+          <circle class="bubble" cx="1180" cy="0" r="1.6"><animateTransform attributeName="transform" type="translate" from="0 90" to="0 50" dur="8s" begin="-5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.5;0" dur="8s" begin="-5s" repeatCount="indefinite"/></circle>
+        </g>
+        <g>
+          <circle class="bubble" cx="540" cy="0" r="1.3"><animateTransform attributeName="transform" type="translate" from="0 88" to="0 52" dur="9.5s" begin="-6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.4;0" dur="9.5s" begin="-6s" repeatCount="indefinite"/></circle>
+        </g>
+        <g>
+          <circle class="bubble" cx="1010" cy="0" r="1.7"><animateTransform attributeName="transform" type="translate" from="0 90" to="0 48" dur="7.5s" begin="-2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.5;0" dur="7.5s" begin="-2s" repeatCount="indefinite"/></circle>
+        </g>
+        <g>
+          <circle class="bubble" cx="1330" cy="0" r="1.4"><animateTransform attributeName="transform" type="translate" from="0 88" to="0 52" dur="8.8s" begin="-4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.45;0" dur="8.8s" begin="-4s" repeatCount="indefinite"/></circle>
+        </g>
+
+        <!-- NIGHT ONLY: moon + stars in the sky above the water -->
+        <g class="night-only sky">
+          <circle class="moon" cx="1280" cy="15" r="11"/>
+          <circle class="star" cx="90" cy="12" r="1.1"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="4s" repeatCount="indefinite"/></circle>
+          <circle class="star" cx="260" cy="22" r="0.9"/>
+          <circle class="star" cx="430" cy="9" r="1.2"><animate attributeName="opacity" values="0.4;1;0.4" dur="5s" begin="-2s" repeatCount="indefinite"/></circle>
+          <circle class="star" cx="600" cy="26" r="0.8"/>
+          <circle class="star" cx="780" cy="14" r="1"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="4.5s" begin="-1s" repeatCount="indefinite"/></circle>
+          <circle class="star" cx="950" cy="24" r="0.9"/>
+          <circle class="star" cx="1120" cy="11" r="1.1"><animate attributeName="opacity" values="0.4;0.95;0.4" dur="5.5s" begin="-3s" repeatCount="indefinite"/></circle>
+          <circle class="star" cx="1400" cy="28" r="0.9"/>
         </g>
 
         <!-- occasional leaping fish (pauses off-screen, then arcs over the water) -->
@@ -315,11 +509,9 @@
       </svg>
     </div>
 
-    <span class="wordmark sm">SOPHOS</span>
-    <p class="muted small">AI website revamps, finished by humans. &copy; 2026 Sophos.</p>
+    <span class="wordmark sm">OLEVA</span>
+    <p class="muted small">AI website revamps, finished by humans. &copy; 2026 Oleva.</p>
   </footer>
-
-</main>
 
 <script src="app.js"></script>
 </body>
